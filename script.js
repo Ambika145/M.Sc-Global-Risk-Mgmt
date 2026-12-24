@@ -108,7 +108,7 @@ if (recognitionPrevBtn && recognitionNextBtn) {
 }
 window.addEventListener('resize', updateRecognitionsCarousel);
 
-// Hero APPLY NOW → NPF popup (Criminology pattern)
+// Hero APPLY NOW → NPF popup (shared LP pattern)
 (function initHeroApply() {
     var applyBtn = document.getElementById('heroApplyNowBtn');
     if (!applyBtn) return;

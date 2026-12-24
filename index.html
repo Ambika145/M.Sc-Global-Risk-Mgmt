@@ -1,15 +1,41 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- Google Tag Manager -->
+    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','GTM-N94ZC5LW');</script>
+    <!-- End Google Tag Manager -->
+    <!-- Meta Pixel Code -->
+    <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '1243343920376799');
+    fbq('track', 'PageView');
+    </script>
+    <noscript><img height="1" width="1" style="display:none"
+    src="https://www.facebook.com/tr?id=1243343920376799&ev=PageView&noscript=1"
+    /></noscript>
+    <!-- End Meta Pixel Code -->
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
     <title>M.Sc. in Global Risk Management | O.P. Jindal Global University</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=DM+Sans:wght@400;500;600;700&family=Open+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css">
     <link rel="shortcut icon" type="image/x-icon" href="https://jguonline.edu.in/public/frontend/assets/img/favicon.ico">
-    <!-- Critical: hero layout from B.Sc AI & Finance (adapted .whats-section) -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/style.css?v=mio-1221">
+
+    <!-- Critical: hero layout; enquiry form scrolls inside card only -->
     <style>
       .hero-section {
         overflow-x: clip !important;
@@ -23,7 +49,7 @@
       .hero-info-bar {
         background: linear-gradient(90deg, #1a237e 0%, #4527a0 32%, #7b1fa2 62%, #00acc1 100%) !important;
         position: relative !important;
-        z-index: 5 !important;
+        z-index: 2 !important;
         flex: none !important;
         flex-shrink: 0 !important;
         display: block !important;
@@ -33,9 +59,36 @@
         max-width: 100% !important;
       }
 
-      .whats-section {
+      .hero-bottom-bars {
+        position: relative !important;
+        z-index: 2 !important;
+      }
+
+      .hero-section .hero-container {
+        position: relative !important;
+        z-index: 3 !important;
+      }
+
+      .hero-scholarship-bar {
+        background: #3f2a8c !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        text-align: center !important;
+        padding: 0.55rem 1rem !important;
+      }
+
+      .hero-scholarship-text {
+        margin: 0 !important;
+        color: #fff !important;
+        font-size: clamp(0.78rem, 2.8vw, 0.95rem) !important;
+        font-weight: 600 !important;
+        line-height: 1.4 !important;
+      }
+
+      .features-section {
         position: relative !important;
         z-index: 1 !important;
+        background: linear-gradient(180deg, #ffffff 0%, #faf6fc 55%, #f5f0fa 100%) !important;
         margin-top: 0 !important;
         margin-bottom: 0 !important;
         clear: both;
@@ -59,6 +112,7 @@
         visibility: visible !important;
         opacity: 1 !important;
         margin-top: 1.25rem !important;
+        margin-bottom: 0.75rem !important;
         padding: 0.9rem 2.85rem !important;
         background-color: #ffffff !important;
         background-image:
@@ -77,13 +131,16 @@
         box-shadow: 0 6px 18px rgba(74, 20, 140, 0.16) !important;
         flex-shrink: 0 !important;
         position: relative !important;
-        z-index: 8 !important;
+        z-index: 12 !important;
         align-self: flex-start !important;
         cursor: pointer !important;
       }
 
       .hero-section .hero-title {
         font-size: clamp(2rem, 3.4vw, 2.85rem) !important;
+        line-height: 1.2 !important;
+        overflow: visible !important;
+        padding-top: 0.12em !important;
       }
 
       .hero-section .hero-subtitle {
@@ -126,7 +183,10 @@
         .hero-section {
           min-height: auto !important;
           max-height: none !important;
-          overflow: visible !important;
+          overflow-x: clip !important;
+          overflow-y: visible !important;
+          width: 100% !important;
+          max-width: 100% !important;
         }
 
         .hero-section .header-logo-jgu,
@@ -204,8 +264,8 @@
         }
 
         .hero-section .header-logo-jgu {
-          height: clamp(4.6rem, 14vh, 9rem) !important;
-          max-height: clamp(4.6rem, 14vh, 9rem) !important;
+          height: clamp(4.2rem, 9.5vh, 6rem) !important;
+          max-height: clamp(4.2rem, 9.5vh, 6rem) !important;
           width: auto !important;
         }
 
@@ -215,7 +275,7 @@
           width: auto !important;
         }
 
-        .hero-main {
+        .hero-section .hero-main {
           flex: 1 1 auto !important;
           min-height: 0 !important;
           max-height: 100% !important;
@@ -223,18 +283,36 @@
           align-items: end !important;
           padding-bottom: 0 !important;
           margin-bottom: 0 !important;
+          box-sizing: border-box !important;
         }
 
         .hero-left {
-          overflow: hidden !important;
+          overflow: visible !important;
           align-self: center !important;
           justify-content: center !important;
           min-height: 0 !important;
+          margin-top: 0 !important;
+          padding-top: 0.35rem !important;
+          padding-bottom: 0.35rem !important;
+          max-height: 100% !important;
+          box-sizing: border-box !important;
+          position: relative !important;
+          z-index: 4 !important;
+        }
+
+        .hero-left .btn-apply-now,
+        .hero-section .btn-apply-now {
+          margin-bottom: 1rem !important;
+          z-index: 12 !important;
+          position: relative !important;
         }
 
         .hero-section .hero-title {
-          font-size: clamp(2rem, 6.6vh, 3.9rem) !important;
-          line-height: 1.12 !important;
+          font-size: clamp(1.9rem, 5.1vh, 3.15rem) !important;
+          line-height: 1.28 !important;
+          overflow: visible !important;
+          padding-top: 0.32em !important;
+          margin-top: 0 !important;
         }
 
         .hero-section .hero-title-rule {
@@ -300,7 +378,7 @@
         }
 
         .hero-student-img {
-          max-height: min(100%, var(--hero-img-max)) !important;
+          max-height: 100% !important;
           max-width: 100% !important;
           width: auto !important;
           height: auto !important;
@@ -383,7 +461,9 @@
 
         .hero-section .hero-title {
           font-size: clamp(1.35rem, 4.5vh, 2rem) !important;
-          line-height: 1.08 !important;
+          line-height: 1.2 !important;
+          overflow: visible !important;
+          padding-top: 0.12em !important;
         }
 
         .hero-section .hero-title-rule {
@@ -451,46 +531,11 @@
           min-height: 32rem !important;
         }
       }
+
     </style>
-
-    <!-- Facebook Pixel Code -->
-    <script>
-        ! function(f, b, e, v, n, t, s) {
-        if (f.fbq) return;
-        n = f.fbq = function() {
-        n.callMethod ?
-        n.callMethod.apply(n, arguments) : n.queue.push(arguments)
-        };
-        if (!f._fbq) f._fbq = n;
-        n.push = n;
-        n.loaded = !0;
-        n.version = '2.0';
-        n.queue = [];
-        t = b.createElement(e);
-        t.async = !0;
-        t.src = v;
-        s = b.getElementsByTagName(e)[0];
-        s.parentNode.insertBefore(t, s)
-        }(window, document, 'script',
-        'https://connect.facebook.net/en_US/fbevents.js');
-        fbq('init', '1243343920376799');
-        fbq('track', 'PageView');
-    </script>
-    <noscript>
-        <img height="1" width="1"
-        src="https://www.facebook.com/tr?id=1243343920376799&ev=PageView&noscript=1" />
-    </noscript>
-    <!-- End Facebook Pixel Code -->
-
-    <!-- Google Tag Manager -->
-    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-    })(window,document,'script','dataLayer','GTM-N94ZC5LW');</script>
-    <!-- End Google Tag Manager -->
 </head>
 <body>
+
     <!-- Google Tag Manager (noscript) -->
     <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-N94ZC5LW"
     height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -533,7 +578,9 @@
 
                 <div class="hero-left">
                     <h1 class="hero-title">
-                        <span class="hero-title-line hero-title-base">M.Sc. in</span>
+                        <span class="hero-title-line">
+                            <span class="hero-title-base">M.Sc. in </span>
+                        </span>
                         <span class="hero-title-gradient">
                             <span class="hero-title-line">Global Risk</span>
                             <span class="hero-title-line">Management</span>
@@ -566,6 +613,7 @@
             </div>
         </div>
 
+  <div class="hero-bottom-bars">
         <div class="hero-info-bar">
             <div class="hero-info-inner">
                 <div class="hero-info-item"><strong>Postgraduate Degree</strong></div>
@@ -576,86 +624,73 @@
                 <div class="hero-info-item"><strong>Easy EMI Option Available</strong></div>
             </div>
         </div>
-    </section>
-
-    <section class="scholarship-bar" aria-label="Scholarship information">
-        <div class="scholarship-bar-line" aria-hidden="true"></div>
-        <p class="scholarship-bar-text">Merit Meets Opportunity | Apply for the Naveen Jindal Scholarship for Public Leadership</p>
+        <div class="hero-scholarship-bar" aria-label="Scholarship information">
+          <p class="hero-scholarship-text">Merit Meets Opportunity | Apply for the Naveen Jindal Scholarship for Public Leadership</p>
+        </div>
+      </div>
     </section>
 
     <!-- ============================================
          WHAT'S IN IT FOR YOU SECTION
     ============================================= -->
-    <section id="whats-in-it" class="whats-section">
-        <div class="container">
-            <h2 class="section-title gradient-text">What's in it for you?</h2>
+        <section id="whats-in-it" class="features-section section-global">
+        <div class="container features-container">
+            <h2 class="features-title">What's in it for you?</h2>
 
-            <div class="feature-carousel">
-                <div class="feature-cards-wrapper">
-                    <div class="feature-cards">
-                        <!-- Card 1: GARP FRM-Aligned Curriculum -->
-                        <div class="feature-card">
-                            <img src="images/whats in it for you/IMG internship opportunities.png" alt="GARP FRM Certification" class="feature-card-image">
-                            <div class="feature-card-content">
-                                <h3 class="feature-card-title">GARP FRM Aligned Curriculum</h3>
-                                <p class="feature-card-description">Gain a competitive edge with a curriculum aligned to the Global Association of Risk Professionals (GARP) Financial Risk Manager (FRM) certification. Learn comprehensive modules across Market, Credit, Operational, and Regulatory Risks.</p>
+            <div class="features-slider-wrap">
+                <button class="features-arrow prev" type="button" aria-label="Previous feature">&#10094;</button>
+
+                <div class="features-slider-viewport" id="featuresSlider">
+                        <div class="features-slide">
+                            <div class="feature-card">
+                                <img src="images/whats in it for you/IMG internship opportunities.png" alt="GARP FRM Certification" class="card-img">
+                                <div class="card-overlay">
+                                    <h3 class="card-title">GARP FRM Aligned Curriculum</h3>
+                                    <p class="card-text">Gain a competitive edge with a curriculum aligned to the Global Association of Risk Professionals (GARP) Financial Risk Manager (FRM) certification. Learn comprehensive modules across Market, Credit, Operational, and Regulatory Risks.</p>
+                                </div>
+                            </div>
+                            <div class="feature-card">
+                                <img src="images/whats in it for you/IMG flexible learning.png" alt="Flexible Learning" class="card-img">
+                                <div class="card-overlay">
+                                    <h3 class="card-title">Flexible, Fully Online Learning</h3>
+                                    <p class="card-text">Study without pausing your career. Delivered in a quarterly format through live virtual classrooms with direct faculty interaction, allowing working professionals to learn anytime, anywhere.</p>
+                                </div>
+                            </div>
+                            <div class="feature-card">
+                                <img src="images/whats in it for you/IMG professional certification.png" alt="Expert Faculty" class="card-img">
+                                <div class="card-overlay">
+                                    <h3 class="card-title">Expert Faculty &amp; Industry Leaders</h3>
+                                    <p class="card-text">Learn directly from seasoned faculty and global risk professionals representing central banks, regulatory bodies, and multinational corporations. Gain insights that combine international best practices with local market dynamics.</p>
+                                </div>
                             </div>
                         </div>
 
-                        <!-- Card 2: Flexible, Fully Online Learning -->
-                        <div class="feature-card">
-                            <img src="images/whats in it for you/IMG flexible learning.png" alt="Flexible Learning" class="feature-card-image">
-                            <div class="feature-card-content">
-                                <h3 class="feature-card-title">Flexible, Fully Online Learning</h3>
-                                <p class="feature-card-description">Study without pausing your career. Delivered in a quarterly format through live virtual classrooms with direct faculty interaction, allowing working professionals to learn anytime, anywhere.</p>
+                        <div class="features-slide">
+                            <div class="feature-card">
+                                <img src="images/whats in it for you/IMG handson fieldwork.png" alt="Hands On Learning" class="card-img">
+                                <div class="card-overlay">
+                                    <h3 class="card-title">Hands On Learning: Projects &amp; Case Studies</h3>
+                                    <p class="card-text">Experience practical learning through real world projects &amp; live simulations, case studies from top financial institutions, and guest masterclasses with leading Chief Risk Officers (CROs).</p>
+                                </div>
+                            </div>
+                            <div class="feature-card">
+                                <img src="images/whats in it for you/IMG handson fieldwork-1.png" alt="Industry Networking" class="card-img">
+                                <div class="card-overlay">
+                                    <h3 class="card-title">Industry Networking &amp; Career Support</h3>
+                                    <p class="card-text">Connect with a global network of risk professionals, alumni, and industry leaders. Access dedicated career services, placement support, and networking opportunities throughout your programme.</p>
+                                </div>
+                            </div>
+                            <div class="feature-card">
+                                <img src="images/whats in it for you/IMG handson fieldwork-2.png" alt="Global Recognition" class="card-img">
+                                <div class="card-overlay">
+                                    <h3 class="card-title">Global Recognition &amp; Accreditation</h3>
+                                    <p class="card-text">Earn a prestigious degree from O.P. Jindal Global University, India's No. 1 Private University (QS 2023), recognized as an Institution of Eminence with global accreditations and rankings.</p>
+                                </div>
                             </div>
                         </div>
-
-                        <!-- Card 3: Expert Faculty & Industry Leaders -->
-                        <div class="feature-card">
-                            <img src="images/whats in it for you/IMG professional certification.png" alt="Expert Faculty" class="feature-card-image">
-                            <div class="feature-card-content">
-                                <h3 class="feature-card-title">Expert Faculty & Industry Leaders</h3>
-                                <p class="feature-card-description">Learn directly from seasoned faculty and global risk professionals representing central banks, regulatory bodies, and multinational corporations. Gain insights that combine international best practices with local market dynamics.</p>
-                            </div>
-                        </div>
-
-                        <!-- Card 4: Hands-On Learning -->
-                        <div class="feature-card">
-                            <img src="images/whats in it for you/IMG handson fieldwork.png" alt="Hands On Learning" class="feature-card-image">
-                            <div class="feature-card-content">
-                                <h3 class="feature-card-title">Hands On Learning: Projects & Case Studies</h3>
-                                <p class="feature-card-description">Experience practical learning through real world projects & live simulations, case studies from top financial institutions, and guest masterclasses with leading Chief Risk Officers (CROs).</p>
-                            </div>
-                        </div>
-
-                        <!-- Card 5: Industry Networking -->
-                        <div class="feature-card">
-                            <img src="images/whats in it for you/IMG handson fieldwork-1.png" alt="Industry Networking" class="feature-card-image">
-                            <div class="feature-card-content">
-                                <h3 class="feature-card-title">Industry Networking & Career Support</h3>
-                                <p class="feature-card-description">Connect with a global network of risk professionals, alumni, and industry leaders. Access dedicated career services, placement support, and networking opportunities throughout your programme.</p>
-                            </div>
-                        </div>
-
-                        <!-- Card 6: Global Recognition -->
-                        <div class="feature-card">
-                            <img src="images/whats in it for you/IMG handson fieldwork-2.png" alt="Global Recognition" class="feature-card-image">
-                            <div class="feature-card-content">
-                                <h3 class="feature-card-title">Global Recognition & Accreditation</h3>
-                                <p class="feature-card-description">Earn a prestigious degree from O.P. Jindal Global University, India's No. 1 Private University (QS 2023), recognized as an Institution of Eminence with global accreditations and rankings.</p>
-                            </div>
-                        </div>
-                    </div>
                 </div>
-                <div class="feature-carousel-nav">
-                    <button class="feature-carousel-btn feature-carousel-prev" aria-label="Previous">
-                        <svg viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg>
-                    </button>
-                    <button class="feature-carousel-btn feature-carousel-next" aria-label="Next">
-                        <svg viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="M8.59 16.59L10 18l6-6-6-6-1.41 1.41L13.17 12z"/></svg>
-                    </button>
-                </div>
+
+                <button class="features-arrow next" type="button" aria-label="Next feature">&#10095;</button>
             </div>
         </div>
     </section>
@@ -712,79 +747,88 @@
     <!-- ============================================
          M.Sc INFO SECTION
     ============================================= -->
-    <section id="info" class="info-section">
-        <div class="container">
-            <div class="info-content">
-                <div class="info-text">
-                    <h2 class="section-title gradient-text info-title">M.Sc in Global Risk Management</h2>
-                    <div class="info-description">
-                        <p>The innovative <strong>online M.Sc. in Global Risk Management programme</strong> at O.P. Jindal Global University is designed to prepare you for the complexities of today's interconnected world marked by financial volatility, climate change, geopolitical tensions, cyber threats, and supply chain disruptions. This cutting edge programme combines global best practices with an in depth understanding of emerging market dynamics, especially in India and globally. It includes prestigious GARP FRM aligned courses integrated with advanced academic coursework in a flexible quarterly format to balance professional commitments.</p>
-                        <p>You will learn from distinguished faculty and industry leaders, engage in live projects, and gain invaluable insights through guest sessions with top Chief Risk Officers. The programme equips you to lead in diverse sectors as a risk manager, consultant, insurer, or fintech professional by mastering quantitative techniques and strategic risk management approaches, empowering you to transform risks into opportunities for sustainable growth.</p>
-                    </div>
-                </div>
-                <div class="info-images">
-                    <div class="info-image-left">
-                        <div class="info-image-wrapper info-image-2">
-                            <img src="images/M.Sc in Global Risk Management/Rectangle 127.png" alt="JGU Campus">
-                        </div>
-                        <a href="#contact" class="learn-more-btn">
-                            <span>Learn More About<br>The Programme.</span>
-                            <svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M14 7l-1.4 1.4 3.6 3.6H4v2h12.2l-3.6 3.6L14 19l6-6z"/></svg>
-                        </a>
-                    </div>
-                    <div class="info-image-wrapper info-image-1">
-                        <img src="images/M.Sc in Global Risk Management/Rectangle 129.png" alt="Risk Management Concept">
-                    </div>
-                </div>
-            </div>
+        <section class="programme-overview-section section-global" id="info">
+  <div class="container programme-overview-container">
+    <div class="programme-overview-inner">
+      <div class="programme-overview-content">
+        <h2 class="programme-overview-heading">M.Sc in Global Risk Management</h2>
+        <div class="programme-overview-copy">
+          <p class="programme-overview-text">
+            The innovative <strong>online M.Sc. in Global Risk Management programme</strong> at O.P. Jindal Global University is designed to prepare you for the complexities of today's interconnected world marked by financial volatility, climate change, geopolitical tensions, cyber threats, and supply chain disruptions. This cutting edge programme combines global best practices with an in depth understanding of emerging market dynamics, especially in India and globally. It includes prestigious GARP FRM aligned courses integrated with advanced academic coursework in a flexible quarterly format to balance professional commitments.
+          </p>
+          <p class="programme-overview-text">
+            You will learn from distinguished faculty and industry leaders, engage in live projects, and gain invaluable insights through guest sessions with top Chief Risk Officers. The programme equips you to lead in diverse sectors as a risk manager, consultant, insurer, or fintech professional by mastering quantitative techniques and strategic risk management approaches, empowering you to transform risks into opportunities for sustainable growth.
+          </p>
         </div>
-    </section>
+      </div>
+
+      <div class="programme-overview-media">
+        <figure class="programme-overview-campus">
+          <img src="images/M.Sc in Global Risk Management/Rectangle 127.png" alt="JGU Campus" class="programme-overview-img">
+        </figure>
+        <div class="programme-overview-side">
+          <a href="#" class="programme-learn-more-btn npfWidgetButton npfWidget-3ce176d6b60096269be0bf1dbdcfa31e">
+            <span class="programme-learn-more-text">Learn More</span>
+            <span class="programme-learn-more-arrow" aria-hidden="true">&#8592;</span>
+          </a>
+          <figure class="programme-overview-finance">
+            <img src="images/M.Sc in Global Risk Management/Rectangle 129.png" alt="Risk Management Concept" class="programme-overview-img">
+          </figure>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
     <!-- ============================================
          TUITION & FINANCING SECTION
     ============================================= -->
-    <section class="tuition-section section-global" id="fee">
+        <section class="tuition-section section-global" id="fee">
         <div class="tuition-panel tuition-panel--fees" id="tuitionPanel">
-            <img class="tuition-panel-bg" src="images/tuition-fees-bg.png" alt="" aria-hidden="true">
+            <img class="tuition-panel-bg" id="tuitionPanelBg" src="images/tuition-fees-bg.png" alt="" aria-hidden="true">
             <div class="tuition-panel-overlay" aria-hidden="true"></div>
             <div class="tuition-content">
                 <div class="tuition-tabs" role="tablist" aria-label="Tuition information">
-                    <button type="button" class="tuition-tab active" role="tab" aria-selected="true">
-                        <span class="tuition-tab-text"><span class="tuition-tab-word">Tuition</span> <span class="tuition-tab-word tuition-tab-word--gradient">&amp; Financing</span></span>
+                    <button type="button" class="tuition-tab active" role="tab" id="tuitionTabBtnFees" aria-selected="true" aria-controls="tuitionTabFees" data-tab="fees">
+                        <span class="tuition-tab-text"><span class="tuition-tab-word">Fees</span> <span class="tuition-tab-word tuition-tab-word--gradient">Structure</span></span>
+                    </button>
+                    <button type="button" class="tuition-tab" role="tab" id="tuitionTabBtnEligibility" aria-selected="false" aria-controls="tuitionTabEligibility" data-tab="eligibility">
+                        <span class="tuition-tab-text">Eligibility</span>
                     </button>
                 </div>
 
-                <p class="tuition-total-line"><strong>Total Tuition Fee: INR 2,75,000</strong></p>
+                <div class="tuition-tab-panel active" id="tuitionTabFees" role="tabpanel" aria-labelledby="tuitionTabBtnFees">
+                    <p class="tuition-total-line"><strong>Total Tuition Fee: INR 2,75,000</strong></p>
 
-                <div class="tuition-table-wrap">
-                    <table class="tuition-table">
-                        <thead>
-                            <tr>
-                                <th>Fee</th>
-                                <th>Amount</th>
-                                <th>Due Date</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr>
-                                <td>Registration Amount</td>
-                                <td>INR 25,000</td>
-                                <td>Upon acceptance of Offer Letter</td>
-                            </tr>
-                            <tr>
-                                <td>Instalment 1</td>
-                                <td>INR 1,25,000</td>
-                                <td>Before Batch Commencement</td>
-                            </tr>
-                            <tr>
-                                <td>Instalment 2</td>
-                                <td>INR 1,25,000</td>
-                                <td>By 15th July 2027</td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
+                    <div class="tuition-table-wrap">
+                        <table class="tuition-table">
+                            <thead>
+                                <tr>
+                                    <th>Fee</th>
+                                    <th>Amount</th>
+                                    <th>Due Date</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Registration Amount</td>
+                                    <td>INR 25,000</td>
+                                    <td>Upon acceptance of Offer Letter</td>
+                                </tr>
+                                <tr>
+                                    <td>Instalment 1</td>
+                                    <td>INR 1,25,000</td>
+                                    <td>Before Batch Commencement</td>
+                                </tr>
+                                <tr>
+                                    <td>Instalment 2</td>
+                                    <td>INR 1,25,000</td>
+                                    <td>By 15th July 2027</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
 
-                <div class="payment-options-block">
+                    <div class="payment-options-block">
                     <div class="payment-options-header">
                         <p class="payment-options-eyebrow">Flexible Financing</p>
                         <h3 class="payment-options-title">Tuition Fee &amp; Payment Options</h3>
@@ -855,6 +899,25 @@
                             </article>
                         </div>
                     </section>
+                </div>
+                </div>
+
+                <div class="tuition-tab-panel" id="tuitionTabEligibility" role="tabpanel" aria-labelledby="tuitionTabBtnEligibility" hidden>
+                    <div class="tuition-eligibility-stack">
+                        <div class="tuition-eligibility-block-main">
+                            <h3 class="tuition-eligibility-heading">Eligibility:</h3>
+                            <ul class="tuition-check-list">
+                                <li>Anyone with a bachelor’s degree and at least 50% marks is eligible to apply.</li>
+                                <li>Candidates with less than 50% can also apply but must appear for the JSAT and complete a mandatory interview.</li>
+                            </ul>
+                        </div>
+
+                        <div class="tuition-eligibility-block-main">
+                            <h3 class="tuition-eligibility-heading">Selection Criteria:</h3>
+                            <p class="tuition-eligibility-desc">There is no separate entrance test. Admissions are based on a holistic evaluation of the applicant’s academic background, statement of purpose, and transcripts.</p>
+                            <p class="tuition-eligibility-desc tuition-eligibility-interview">Shortlisted candidates may be invited for a brief personal interview, if required.</p>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
@@ -1062,85 +1125,105 @@
     <!-- ============================================
          SKILLS YOU WILL ACQUIRE SECTION
     ============================================= -->
-    <section id="skills" class="skills-section">
-        <div class="container">
-            <h2 class="section-title gradient-text">Skills You'll Acquire</h2>
+        <section id="skills" class="skills-section section-global">
+  <div class="container skills-container">
+    <h2 class="skills-section-title">Skills You'll Acquire</h2>
 
-            <div class="skills-grid">
-                <div class="skill-item">
-                    <div class="skill-header">
-                        <div class="skill-icon">
-                            <img src="images/skills you acquire/Layer_1.svg" alt="Risk Assessment">
-                        </div>
-                        <h3 class="skill-name">Risk Assessment & Quantitative Analysis</h3>
-                    </div>
-                    <p class="skill-desc">Master advanced techniques such as stress testing, Value at Risk (VaR), scenario analysis, and probabilistic modeling to evaluate financial and operational risks effectively.</p>
+    <div class="skills-carousel-wrap">
+      <div class="skills-carousel-viewport">
+        <div class="skills-carousel-track" id="skillsCarouselTrack">
+          <div class="skills-slide skills-slide--three">
+            <div class="skill-card">
+              <div class="skill-card-inner">
+                <div class="skill-icon-wrap"><img class="skill-icon" src="images/skills you acquire/Layer_1.svg" alt="Risk Assessment"></div>
+                <div class="skill-card-body">
+                  <h3 class="skill-card-title">Risk Assessment &amp; Quantitative Analysis</h3>
+                  <hr class="skill-card-line">
+                  <p class="skill-card-desc">Master advanced techniques such as stress testing, Value at Risk (VaR), scenario analysis, and probabilistic modeling to evaluate financial and operational risks effectively.</p>
                 </div>
-                <div class="skill-item">
-                    <div class="skill-header">
-                        <div class="skill-icon">
-                            <img src="images/skills you acquire/Layer_1-1.svg" alt="Regulatory Compliance">
-                        </div>
-                        <h3 class="skill-name">Regulatory & Compliance Expertise</h3>
-                    </div>
-                    <p class="skill-desc">Gain in depth knowledge of global and Indian regulatory frameworks, including Basel norms, IFRS, and other compliance standards essential for risk management in financial institutions.</p>
-                </div>
-                <div class="skill-item">
-                    <div class="skill-header">
-                        <div class="skill-icon">
-                            <img src="images/skills you acquire/Layer_1-2.svg" alt="Data Interpretation">
-                        </div>
-                        <h3 class="skill-name">Data Interpretation & Decision-Making</h3>
-                    </div>
-                    <p class="skill-desc">Develop proficiency in analyzing large datasets, utilizing statistical tools, and translating insights into strategic decisions for risk mitigation and organizational resilience.</p>
-                </div>
-                <div class="skill-item">
-                    <div class="skill-header">
-                        <div class="skill-icon">
-                            <img src="images/skills you acquire/Layer_1-3.svg" alt="Crisis Management">
-                        </div>
-                        <h3 class="skill-name">Crisis & Business Continuity Planning</h3>
-                    </div>
-                    <p class="skill-desc">Learn to design and implement crisis management protocols, business continuity strategies, and proactive risk response frameworks to safeguard organizations against disruptions.</p>
-                </div>
-                <div class="skill-item">
-                    <div class="skill-header">
-                        <div class="skill-icon">
-                            <img src="images/skills you acquire/Layer_1-4.svg" alt="Stakeholder Communication">
-                        </div>
-                        <h3 class="skill-name">Stakeholder & Communication Skills</h3>
-                    </div>
-                    <p class="skill-desc">Build expertise in stakeholder mapping, report writing, and effective communication strategies to articulate risk policies clearly and influence decision-makers.</p>
-                </div>
-                <div class="skill-item">
-                    <div class="skill-header">
-                        <div class="skill-icon">
-                            <img src="images/skills you acquire/Capa_1.svg" alt="Leadership">
-                        </div>
-                        <h3 class="skill-name">Leadership in Risk Strategy</h3>
-                    </div>
-                    <p class="skill-desc">Cultivate strategic thinking and leadership abilities necessary to lead enterprise-wide risk management initiatives, foster a risk-aware culture, and drive organizational transformation.</p>
-                </div>
+              </div>
             </div>
+            <div class="skill-card">
+              <div class="skill-card-inner">
+                <div class="skill-icon-wrap"><img class="skill-icon" src="images/skills you acquire/Layer_1-1.svg" alt="Regulatory Compliance"></div>
+                <div class="skill-card-body">
+                  <h3 class="skill-card-title">Regulatory &amp; Compliance Expertise</h3>
+                  <hr class="skill-card-line">
+                  <p class="skill-card-desc">Gain in depth knowledge of global and Indian regulatory frameworks, including Basel norms, IFRS, and other compliance standards essential for risk management in financial institutions.</p>
+                </div>
+              </div>
+            </div>
+            <div class="skill-card">
+              <div class="skill-card-inner">
+                <div class="skill-icon-wrap"><img class="skill-icon" src="images/skills you acquire/Layer_1-2.svg" alt="Data Interpretation"></div>
+                <div class="skill-card-body">
+                  <h3 class="skill-card-title">Data Interpretation &amp; Decision-Making</h3>
+                  <hr class="skill-card-line">
+                  <p class="skill-card-desc">Develop proficiency in analyzing large datasets, utilizing statistical tools, and translating insights into strategic decisions for risk mitigation and organizational resilience.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="skills-slide skills-slide--three">
+            <div class="skill-card">
+              <div class="skill-card-inner">
+                <div class="skill-icon-wrap"><img class="skill-icon" src="images/skills you acquire/Layer_1-3.svg" alt="Crisis Management"></div>
+                <div class="skill-card-body">
+                  <h3 class="skill-card-title">Crisis &amp; Business Continuity Planning</h3>
+                  <hr class="skill-card-line">
+                  <p class="skill-card-desc">Learn to design and implement crisis management protocols, business continuity strategies, and proactive risk response frameworks to safeguard organizations against disruptions.</p>
+                </div>
+              </div>
+            </div>
+            <div class="skill-card">
+              <div class="skill-card-inner">
+                <div class="skill-icon-wrap"><img class="skill-icon" src="images/skills you acquire/Layer_1-4.svg" alt="Stakeholder Communication"></div>
+                <div class="skill-card-body">
+                  <h3 class="skill-card-title">Stakeholder &amp; Communication Skills</h3>
+                  <hr class="skill-card-line">
+                  <p class="skill-card-desc">Build expertise in stakeholder mapping, report writing, and effective communication strategies to articulate risk policies clearly and influence decision-makers.</p>
+                </div>
+              </div>
+            </div>
+            <div class="skill-card">
+              <div class="skill-card-inner">
+                <div class="skill-icon-wrap"><img class="skill-icon" src="images/skills you acquire/Capa_1.svg" alt="Leadership"></div>
+                <div class="skill-card-body">
+                  <h3 class="skill-card-title">Leadership in Risk Strategy</h3>
+                  <hr class="skill-card-line">
+                  <p class="skill-card-desc">Cultivate strategic thinking and leadership abilities necessary to lead enterprise-wide risk management initiatives, foster a risk-aware culture, and drive organizational transformation.</p>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
-    </section>
+      </div>
+
+      <div class="skills-dots" id="skillsDots" role="tablist" aria-label="Skills slides">
+        <button type="button" class="skills-dot active" data-index="0" aria-label="Slide 1" aria-selected="true"></button>
+        <button type="button" class="skills-dot" data-index="1" aria-label="Slide 2" aria-selected="false"></button>
+      </div>
+    </div>
+  </div>
+</section>
     <!-- ============================================
          NEED TO KNOW MORE / BROCHURE SECTION
     ============================================= -->
-    <section id="brochure" class="brochure-section">
-        <div class="container">
-            <div class="brochure-content">
-                <div class="brochure-text">
-                    <h2 class="brochure-title gradient-text">Need to know more?</h2>
-                    <p class="brochure-description">Explore the <strong>M.Sc. in Global Risk Management</strong> in detail by downloading the full course brochure.</p>
-                    <p class="brochure-description">Get comprehensive insights on curriculum, faculty, learning outcomes, and career pathways.</p>
-                    <button type="button" class="cta-button npfWidgetButton npfWidget-3ce176d6b60096269be0bf1dbdcfa31e">Enquire Now</button>
-                </div>
-                <div class="brochure-image">
-                    <img src="images/need to know more/img brochure (8).png" alt="Course Brochure">
-                </div>
-            </div>
+    <section id="brochure" class="know-more-section section-global">
+      <div class="container know-more-container">
+        <div class="know-more-inner">
+          <div class="know-more-media">
+            <img src="images/need to know more/img brochure (8).png" alt="Course Brochure" class="know-more-img">
+          </div>
+          <div class="know-more-content">
+            <h3 class="know-more-title">Need to know more?</h3>
+            <p class="know-more-lead">Explore the <strong>M.Sc. in Global Risk Management</strong> in detail by downloading the full course brochure.</p>
+            <p class="know-more-text">Get comprehensive insights on curriculum, faculty, learning outcomes, and career pathways.</p>
+            <a href="#" class="btn know-more-cta font-weight-bold npfWidgetButton npfWidget-3ce176d6b60096269be0bf1dbdcfa31e" role="button">Enquire Now</a>
+          </div>
         </div>
+      </div>
     </section>
     <!-- ============================================
          WHY YOU'LL STAND OUT SECTION
@@ -1378,338 +1461,330 @@
     <!-- ============================================
          MEET OUR FACULTY SECTION
     ============================================= -->
-    <section id="faculty" class="faculty-section">
-        <div class="container">
-            <h2 class="faculty-main-title">
-                <span class="faculty-title-dark">Meet Our </span><span class="faculty-title-gradient">Faculty</span>
-            </h2>
+        <section id="faculty" class="faculty-section section-global">
+  <div class="container faculty-container">
+    <div class="faculty-header">
+      <h2 class="faculty-title">
+        <span class="faculty-title-meet">Meet</span>
+        <span class="faculty-title-our">Our</span>
+        <span class="faculty-title-faculty">Faculty</span>
+      </h2>
+    </div>
 
-            <div class="faculty-grid-wrapper">
-                <div class="faculty-grid">
-                    <div class="faculty-card">
-                        <div class="faculty-image">
-                            <img src="images/Faculty/IMAGES/Prof. Ram B. Ramachandran.png" alt="Prof. Ram B. Ramachandran">
-                        </div>
-                        <h3 class="faculty-name">Prof. Ram B. Ramachandran</h3>
-                        <p class="faculty-title">Professor & Vice Dean</p>
-                    </div>
+    <div class="faculty-slider-wrap">
+      <button class="faculty-arrow prev" type="button" aria-label="Previous faculty">&#10094;</button>
+      <button class="faculty-arrow next" type="button" aria-label="Next faculty">&#10095;</button>
 
-                    <div class="faculty-card">
-                        <div class="faculty-image">
-                            <img src="images/Faculty/IMAGES/Prof (Dr.)  Hemant  Manuj.png" alt="Prof (Dr.) Hemant Manuj">
-                        </div>
-                        <h3 class="faculty-name">Prof (Dr.) Hemant Manuj</h3>
-                        <p class="faculty-title">Professor & Executive Dean</p>
-                    </div>
-
-                    <div class="faculty-card">
-                        <div class="faculty-image">
-                            <img src="images/Faculty/IMAGES/Prof. (Dr.) Tarun Dhinga.png" alt="Prof. (Dr.) Tarun Dhinga">
-                        </div>
-                        <h3 class="faculty-name">Prof. (Dr.) Tarun Dhinga</h3>
-                        <p class="faculty-title">Professor & Vice Dean</p>
-                    </div>
-
-                    <div class="faculty-card">
-                        <div class="faculty-image">
-                            <img src="images/Faculty/IMAGES/Anurag Banerjee.png" alt="Anurag Banerjee">
-                        </div>
-                        <h3 class="faculty-name">Anurag Banerjee</h3>
-                        <p class="faculty-title">Assistant Professor</p>
-                    </div>
-
-                    <div class="faculty-card">
-                        <div class="faculty-image">
-                            <img src="images/Faculty/IMAGES/Ashaawari Datta Chaudhuri.png" alt="Ashaawari Datta Chaudhuri">
-                        </div>
-                        <h3 class="faculty-name">Ashaawari Datta Chaudhuri</h3>
-                        <p class="faculty-title">Lecturer</p>
-                    </div>
-
-                    <div class="faculty-card">
-                        <div class="faculty-image">
-                            <img src="images/Faculty/IMAGES/Bhavya Srivastava.png" alt="Bhavya Srivastava">
-                        </div>
-                        <h3 class="faculty-name">Bhavya Srivastava</h3>
-                        <p class="faculty-title">Assistant Professor</p>
-                    </div>
-
-                    <div class="faculty-card">
-                        <div class="faculty-image">
-                            <img src="images/Faculty/IMAGES/Dr. Amlan Das Gupta.png" alt="Dr. Amlan Das Gupta">
-                        </div>
-                        <h3 class="faculty-name">Dr. Amlan Das Gupta</h3>
-                        <p class="faculty-title">Associate Professor & Associate Dean</p>
-                    </div>
-
-                    <div class="faculty-card">
-                        <div class="faculty-image">
-                            <img src="images/Faculty/IMAGES/dr. Hansa.png" alt="dr. Hansa">
-                        </div>
-                        <h3 class="faculty-name">Dr. Hansa</h3>
-                        <p class="faculty-title">Assistant Professor</p>
-                    </div>                  
-
-                    <div class="faculty-card">
-                        <div class="faculty-image">
-                            <img src="images/Faculty/IMAGES/Dr. Kanchan Sehrawat.png" alt="Dr. Kanchan Sehrawat">
-                        </div>
-                        <h3 class="faculty-name">Dr. Kanchan Sehrawat</h3>
-                        <p class="faculty-title">Associate Professor & Assistant Dean</p>
-                    </div>                  
-
-                    <div class="faculty-card">
-                        <div class="faculty-image">
-                            <img src="images/Faculty/IMAGES/Dr. Monika Gupta.png" alt="Dr. Monika Gupta">
-                        </div>
-                        <h3 class="faculty-name">Dr. Monika Gupta</h3>
-                        <p class="faculty-title">Associate Professor & Associate Dean</p>
-                    </div>                  
-
-                    <div class="faculty-card">
-                        <div class="faculty-image">
-                            <img src="images/Faculty/IMAGES/Dr. Nishika Bhatia.png" alt="Dr. Nishika Bhatia">
-                        </div>
-                        <h3 class="faculty-name">Dr. Nishika Bhatia</h3>
-                        <p class="faculty-title">Associate Professor & Assistant Dean</p>
-                    </div>                  
-
-                    <div class="faculty-card">
-                        <div class="faculty-image">
-                            <img src="images/Faculty/IMAGES/dr. R. saravanan.png" alt="dr. R. Saravanan">
-                        </div>
-                        <h3 class="faculty-name">Dr. R. Saravanan</h3>
-                        <p class="faculty-title">Assistant Professor</p>
-                    </div>                  
-
-                    <div class="faculty-card">
-                        <div class="faculty-image">
-                            <img src="images/Faculty/IMAGES/Dr. Saurabh Sharma.png" alt="Dr. Saurabh Sharma">
-                        </div>
-                        <h3 class="faculty-name">Dr. Saurabh Sharma</h3>
-                        <p class="faculty-title">Associate Professor</p>
-                    </div>
-
-                    <div class="faculty-card">
-                        <div class="faculty-image">
-                            <img src="images/Faculty/IMAGES/Dr. Saurabh Tiwari.png" alt="Dr. Saurabh Tiwari">
-                        </div>
-                        <h3 class="faculty-name">Dr. Saurabh Tiwari</h3>
-                        <p class="faculty-title">Associate Professor</p>
-                    </div>                      
-
-                    <div class="faculty-card">
-                        <div class="faculty-image">
-                            <img src="images/Faculty/IMAGES/Ibna Bhan.png" alt="Ibna Bhan">
-                        </div>
-                        <h3 class="faculty-name">Ibna Bhan</h3>
-                        <p class="faculty-title">Lecturer</p>
-                    </div>                      
-
-                    <div class="faculty-card">
-                        <div class="faculty-image">
-                            <img src="images/Faculty/IMAGES/Kewal Singh.png" alt="Kewal Singh">
-                        </div>
-                        <h3 class="faculty-name">Kewal Singh</h3>
-                        <p class="faculty-title">Assistant Professor</p>
-                    </div>                      
-
-                    <div class="faculty-card">
-                        <div class="faculty-image">
-                            <img src="images/Faculty/IMAGES/Mohd. Kashif Ansari.png" alt="Mohd Kashif Ansari">
-                        </div>
-                        <h3 class="faculty-name">Mohd Kashif Ansari</h3>
-                        <p class="faculty-title">Assistant Professor</p>
-                    </div>
-
-                    <div class="faculty-card">
-                        <div class="faculty-image">
-                            <img src="images/Faculty/IMAGES/Narbadeshwar Mishra.png" alt="Narbadeshwar Mishra">
-                        </div>
-                        <h3 class="faculty-name">Narbadeshwar Mishra</h3>
-                        <p class="faculty-title">Assistant Professor</p>
-                    </div>                  
-
-                    <div class="faculty-card">
-                        <div class="faculty-image">
-                            <img src="images/Faculty/IMAGES/Neha Gupta.png" alt="Neha Gupta">
-                        </div>
-                        <h3 class="faculty-name">Neha Gupta</h3>
-                        <p class="faculty-title">Lecturer</p>
-                    </div>                  
-
-                    <div class="faculty-card">
-                        <div class="faculty-image">
-                            <img src="images/Faculty/IMAGES/Rupesh Sharma.png" alt="Rupesh Sharma">
-                        </div>
-                        <h3 class="faculty-name">Rupesh Sharma</h3>
-                        <p class="faculty-title">Assistant Professor</p>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Carousel navigation -->
-            <div class="faculty-nav">
-                <button class="faculty-nav-btn faculty-prev-btn" aria-label="Previous">
-                    <svg viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg>
-                </button>
-                <button class="faculty-nav-btn faculty-next-btn" aria-label="Next">
-                    <svg viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="M8.59 16.59L10 18l6-6-6-6-1.41 1.41L13.17 12z"/></svg>
-                </button>
-            </div>
-        </div>
-    </section>
+      <div class="faculty-track" id="facultyTrack">
+        <article class="faculty-member">
+          <div class="faculty-photo-frame">
+            <img class="faculty-photo" src="images/Faculty/IMAGES/Prof. Ram B. Ramachandran.png" alt="Prof. Ram B. Ramachandran">
+          </div>
+          <h5 class="faculty-name">Prof. Ram B. Ramachandran</h5>
+          <p class="faculty-role">Professor &amp; Vice Dean</p>
+        </article>
+        <article class="faculty-member">
+          <div class="faculty-photo-frame">
+            <img class="faculty-photo" src="images/Faculty/IMAGES/Prof (Dr.)  Hemant  Manuj.png" alt="Prof (Dr.) Hemant Manuj">
+          </div>
+          <h5 class="faculty-name">Prof (Dr.) Hemant Manuj</h5>
+          <p class="faculty-role">Professor &amp; Executive Dean</p>
+        </article>
+        <article class="faculty-member">
+          <div class="faculty-photo-frame">
+            <img class="faculty-photo" src="images/Faculty/IMAGES/Prof. (Dr.) Tarun Dhinga.png" alt="Prof. (Dr.) Tarun Dhinga">
+          </div>
+          <h5 class="faculty-name">Prof. (Dr.) Tarun Dhinga</h5>
+          <p class="faculty-role">Professor &amp; Vice Dean</p>
+        </article>
+        <article class="faculty-member">
+          <div class="faculty-photo-frame">
+            <img class="faculty-photo" src="images/Faculty/IMAGES/Anurag Banerjee.png" alt="Anurag Banerjee">
+          </div>
+          <h5 class="faculty-name">Anurag Banerjee</h5>
+          <p class="faculty-role">Assistant Professor</p>
+        </article>
+        <article class="faculty-member">
+          <div class="faculty-photo-frame">
+            <img class="faculty-photo" src="images/Faculty/IMAGES/Ashaawari Datta Chaudhuri.png" alt="Ashaawari Datta Chaudhuri">
+          </div>
+          <h5 class="faculty-name">Ashaawari Datta Chaudhuri</h5>
+          <p class="faculty-role">Lecturer</p>
+        </article>
+        <article class="faculty-member">
+          <div class="faculty-photo-frame">
+            <img class="faculty-photo" src="images/Faculty/IMAGES/Bhavya Srivastava.png" alt="Bhavya Srivastava">
+          </div>
+          <h5 class="faculty-name">Bhavya Srivastava</h5>
+          <p class="faculty-role">Assistant Professor</p>
+        </article>
+        <article class="faculty-member">
+          <div class="faculty-photo-frame">
+            <img class="faculty-photo" src="images/Faculty/IMAGES/Dr. Amlan Das Gupta.png" alt="Dr. Amlan Das Gupta">
+          </div>
+          <h5 class="faculty-name">Dr. Amlan Das Gupta</h5>
+          <p class="faculty-role">Associate Professor &amp; Associate Dean</p>
+        </article>
+        <article class="faculty-member">
+          <div class="faculty-photo-frame">
+            <img class="faculty-photo" src="images/Faculty/IMAGES/dr. Hansa.png" alt="Dr. Hansa">
+          </div>
+          <h5 class="faculty-name">Dr. Hansa</h5>
+          <p class="faculty-role">Assistant Professor</p>
+        </article>
+        <article class="faculty-member">
+          <div class="faculty-photo-frame">
+            <img class="faculty-photo" src="images/Faculty/IMAGES/Dr. Kanchan Sehrawat.png" alt="Dr. Kanchan Sehrawat">
+          </div>
+          <h5 class="faculty-name">Dr. Kanchan Sehrawat</h5>
+          <p class="faculty-role">Associate Professor &amp; Assistant Dean</p>
+        </article>
+        <article class="faculty-member">
+          <div class="faculty-photo-frame">
+            <img class="faculty-photo" src="images/Faculty/IMAGES/Dr. Monika Gupta.png" alt="Dr. Monika Gupta">
+          </div>
+          <h5 class="faculty-name">Dr. Monika Gupta</h5>
+          <p class="faculty-role">Associate Professor &amp; Associate Dean</p>
+        </article>
+        <article class="faculty-member">
+          <div class="faculty-photo-frame">
+            <img class="faculty-photo" src="images/Faculty/IMAGES/Dr. Nishika Bhatia.png" alt="Dr. Nishika Bhatia">
+          </div>
+          <h5 class="faculty-name">Dr. Nishika Bhatia</h5>
+          <p class="faculty-role">Associate Professor &amp; Assistant Dean</p>
+        </article>
+        <article class="faculty-member">
+          <div class="faculty-photo-frame">
+            <img class="faculty-photo" src="images/Faculty/IMAGES/dr. R. saravanan.png" alt="Dr. R. Saravanan">
+          </div>
+          <h5 class="faculty-name">Dr. R. Saravanan</h5>
+          <p class="faculty-role">Assistant Professor</p>
+        </article>
+        <article class="faculty-member">
+          <div class="faculty-photo-frame">
+            <img class="faculty-photo" src="images/Faculty/IMAGES/Dr. Saurabh Sharma.png" alt="Dr. Saurabh Sharma">
+          </div>
+          <h5 class="faculty-name">Dr. Saurabh Sharma</h5>
+          <p class="faculty-role">Associate Professor</p>
+        </article>
+        <article class="faculty-member">
+          <div class="faculty-photo-frame">
+            <img class="faculty-photo" src="images/Faculty/IMAGES/Dr. Saurabh Tiwari.png" alt="Dr. Saurabh Tiwari">
+          </div>
+          <h5 class="faculty-name">Dr. Saurabh Tiwari</h5>
+          <p class="faculty-role">Associate Professor</p>
+        </article>
+        <article class="faculty-member">
+          <div class="faculty-photo-frame">
+            <img class="faculty-photo" src="images/Faculty/IMAGES/Ibna Bhan.png" alt="Ibna Bhan">
+          </div>
+          <h5 class="faculty-name">Ibna Bhan</h5>
+          <p class="faculty-role">Lecturer</p>
+        </article>
+        <article class="faculty-member">
+          <div class="faculty-photo-frame">
+            <img class="faculty-photo" src="images/Faculty/IMAGES/Kewal Singh.png" alt="Kewal Singh">
+          </div>
+          <h5 class="faculty-name">Kewal Singh</h5>
+          <p class="faculty-role">Assistant Professor</p>
+        </article>
+        <article class="faculty-member">
+          <div class="faculty-photo-frame">
+            <img class="faculty-photo" src="images/Faculty/IMAGES/Mohd. Kashif Ansari.png" alt="Mohd Kashif Ansari">
+          </div>
+          <h5 class="faculty-name">Mohd Kashif Ansari</h5>
+          <p class="faculty-role">Assistant Professor</p>
+        </article>
+        <article class="faculty-member">
+          <div class="faculty-photo-frame">
+            <img class="faculty-photo" src="images/Faculty/IMAGES/Narbadeshwar Mishra.png" alt="Narbadeshwar Mishra">
+          </div>
+          <h5 class="faculty-name">Narbadeshwar Mishra</h5>
+          <p class="faculty-role">Assistant Professor</p>
+        </article>
+        <article class="faculty-member">
+          <div class="faculty-photo-frame">
+            <img class="faculty-photo" src="images/Faculty/IMAGES/Neha Gupta.png" alt="Neha Gupta">
+          </div>
+          <h5 class="faculty-name">Neha Gupta</h5>
+          <p class="faculty-role">Lecturer</p>
+        </article>
+        <article class="faculty-member">
+          <div class="faculty-photo-frame">
+            <img class="faculty-photo" src="images/Faculty/IMAGES/Rupesh Sharma.png" alt="Rupesh Sharma">
+          </div>
+          <h5 class="faculty-name">Rupesh Sharma</h5>
+          <p class="faculty-role">Assistant Professor</p>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
     <!-- ============================================
          RECOGNITIONS AND ACCREDITATIONS SECTION
     ============================================= -->
-    <section id="recognitions" class="recognitions-section">
-        <div class="recognitions-container">
-            <h2 class="section-title gradient-text recognitions-title">Recognitions and Accreditations</h2>
+    <section class="recognition-section section-global">
+  <img class="recognition-bg" src="images/Recognitions/bg picture.png" alt="" aria-hidden="true">
+<div class="recognition-container">
+    <h2 class="recognition-title">Recognitions and Accreditations</h2>
+    <div class="recognition-grid" id="recognitionGrid">
+      <div class="rec-card rec-card-small">
+        <img src="images/Recognitions/image 8.png" alt="Top 500 QS World University">
+      </div>
+      <div class="rec-card rec-card-small">
+        <img src="images/Recognitions/image 9.png" alt="Institution of Eminence">
+      </div>
+      <div class="rec-card rec-card-main">
+        <img src="images/Recognitions/image 10.png" alt="No.1 Private University in India">
+      </div>
+      <div class="rec-card rec-card-small">
+        <img src="images/Recognitions/image 11.png" alt="Top 150 QS Young University">
+      </div>
+      <div class="rec-card rec-card-small">
+        <img src="images/Recognitions/image 12.png" alt="No.1 Private University India Rankings">
+      </div>
+    </div>
+    <div class="recognition-dots" id="recognitionDots" role="tablist" aria-label="Recognition slides"></div>
+  </div>
+</section>
+        <section id="faqs" class="faq-section section-global">
+    <div class="container faq-container">
+      <h2 class="faq-title">
+        <span class="faq-title-main">Frequently Asked Questions</span><span class="faq-title-sub"> (FAQs)</span>
+      </h2>
 
-            <div class="recognitions-bg-wrapper">
-                <div class="recognitions-bg">
-                    <img src="images/Recognitions/bg picture.png" alt="Campus Background">
+      <div class="faq-grid">
+        <div class="faq-col">
+          <div class="accordion faq-accordion" id="faqLeft">
+            <div class="accordion-item">
+              <h2 class="accordion-header">
+                <button class="accordion-button" type="button" data-toggle="collapse" data-target="#faq1">
+                  Who is eligible to apply?
+                </button>
+              </h2>
+              <div id="faq1" class="collapse show" data-parent="#faqLeft">
+                <div class="accordion-body">
+                  <p>Anyone with a bachelor’s degree and at least 50% marks is eligible to apply. Candidates with less than 50% can also apply but must appear for the JSAT and complete a mandatory interview.</p>
                 </div>
-                <div class="recognitions-carousel-wrapper">
-                    <div class="recognitions-cards">
-                        <div class="recognition-item">
-                            <img src="images/Recognitions/image 8.png" alt="Top 500 QS World University">
-                        </div>
-                        <div class="recognition-item">
-                            <img src="images/Recognitions/image 9.png" alt="Institution of Eminence">
-                        </div>
-                        <div class="recognition-item">
-                            <img src="images/Recognitions/image 10.png" alt="No.1 Private University in India">
-                        </div>
-                        <div class="recognition-item">
-                            <img src="images/Recognitions/image 11.png" alt="Top 150 QS Young University">
-                        </div>
-                        <div class="recognition-item">
-                            <img src="images/Recognitions/image 12.png" alt="No.1 Private University India Rankings">
-                        </div>
-                    </div>
-                </div>
-                <!-- Mobile carousel nav -->
-                <div class="recognitions-mobile-nav">
-                    <button class="recognition-nav-btn recognition-prev-btn" aria-label="Previous">
-                        <svg viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg>
-                    </button>
-                    <button class="recognition-nav-btn recognition-next-btn" aria-label="Next">
-                        <svg viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="M8.59 16.59L10 18l6-6-6-6-1.41 1.41L13.17 12z"/></svg>
-                    </button>
-                </div>
+              </div>
             </div>
-        </div>
-    </section>
-    <!-- ============================================
-         FAQs SECTION
-    ============================================= -->
-    <section id="faqs" class="faqs-section">
-        <div class="container">
-            <h2 class="section-title gradient-text">Frequently Asked Questions (FAQs)</h2>
 
-            <div class="faq-columns">
-                <div class="faq-column">
-                    <div class="faq-item active">
-                        <div class="faq-question">
-                            <span>Who is eligible to apply?</span>
-                            <svg class="faq-arrow" viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg>
-                        </div>
-                        <div class="faq-answer">
-                            <p>Anyone with a bachelor’s degree and at least 50% marks is eligible to apply. Candidates with less than 50% can also apply but must appear for the JSAT and complete a mandatory interview.</p>
-                        </div>
-                    </div>
+            <div class="accordion-item">
+              <h2 class="accordion-header">
+                <button class="accordion-button collapsed" type="button" data-toggle="collapse" data-target="#faq2">
+                  Is there an entrance test?
+                </button>
+              </h2>
+              <div id="faq2" class="collapse" data-parent="#faqLeft">
+                <div class="accordion-body">
+                  <p>There is no separate entrance test. Admissions are based on a holistic evaluation of the applicant’s academic background, statement of purpose, and transcripts.<br>Shortlisted candidates may be invited for a brief personal interview, if required.</p>
+                </div>
+              </div>
+            </div>
 
-                    <div class="faq-item">
-                        <div class="faq-question">
-                            <span>Is there an entrance test?</span>
-                            <svg class="faq-arrow" viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg>
-                        </div>
-                        <div class="faq-answer">
-                            <p>There is no separate entrance test. Admissions are based on a holistic evaluation of the applicant’s academic background, statement of purpose, and transcripts.<br>Shortlisted candidates may be invited for a brief personal interview, if required.</p>
-                        </div>
-                    </div>
-
-                    <div class="faq-item">
-                        <div class="faq-question">
-                            <span>What is the programme fee structure?</span>
-                            <svg class="faq-arrow" viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg>
-                        </div>
-                        <div class="faq-answer">
-                            <p>The total tuition fee for the 1-year online M.Sc. in Global Risk Management programme is <strong>INR 2,75,000</strong>:</p>
+            <div class="accordion-item">
+              <h2 class="accordion-header">
+                <button class="accordion-button collapsed" type="button" data-toggle="collapse" data-target="#faq3">
+                  What is the programme fee structure?
+                </button>
+              </h2>
+              <div id="faq3" class="collapse" data-parent="#faqLeft">
+                <div class="accordion-body">
+                  <p>The total tuition fee for the 1-year online M.Sc. in Global Risk Management programme is <strong>INR 2,75,000</strong>:</p>
                             <ul style="margin-left:20px">
                                 <li>Registration Amount: INR 25,000 (upon acceptance of Offer Letter)</li>
                                 <li>Instalment 1: INR 1,25,000 (before batch commencement)</li>
                                 <li>Instalment 2: INR 1,25,000 (by 15th July 2027)</li>
                             </ul>
                             <p>Flexible payment options are available for Indian nationals (Full Payment, Jodo Flex, and Jodo EMI 12 Months) and for foreign nationals (Full Payment and Two Instalment Payment Plan).</p>
-                        </div>
-                    </div>
-
-                    <div class="faq-item">
-                        <div class="faq-question">
-                            <span>Are scholarships or financial aid available?</span>
-                            <svg class="faq-arrow" viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg>
-                        </div>
-                        <div class="faq-answer">
-                            <p>Yes, JGU offers a range of merit-cum-means scholarships, need-based financial aid, and special awards for diverse and international students. Scholarships cover tuition fees and are awarded based on academic performance, family income, and extracurricular achievements.</p>
-                        </div>
-                    </div>
-
-                    <div class="faq-item">
-                        <div class="faq-question">
-                            <span>Is the programme aligned with the GARP Financial Risk Manager (FRM) certification?</span>
-                            <svg class="faq-arrow" viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg>
-                        </div>
-                        <div class="faq-answer">
-                            <p>Yes. The M.Sc. in Global Risk Management programme is aligned with the GARP Financial Risk Manager (FRM) curriculum. It covers all key domains (Market, Credit, Operational, and Regulatory Risks), providing a strong foundation for learners aspiring to pursue the FRM certification. This alignment enhances your professional credibility and prepares you for global risk management roles.</p>
-                        </div>
-                    </div>
                 </div>
+              </div>
+            </div>
 
-                <div class="faq-column">
-                    <div class="faq-item">
-                        <div class="faq-question">
-                            <span>Are the classes conducted online or in person?</span>
-                            <svg class="faq-arrow" viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg>
-                        </div>
-                        <div class="faq-answer">
-                            <p>The programme is fully online, delivered in a quarterly format with live virtual classrooms, interactive sessions, and faculty mentorship.</p>
-                        </div>
-                    </div>
+            <div class="accordion-item">
+              <h2 class="accordion-header">
+                <button class="accordion-button collapsed" type="button" data-toggle="collapse" data-target="#faq4">
+                  Are scholarships or financial aid available?
+                </button>
+              </h2>
+              <div id="faq4" class="collapse" data-parent="#faqLeft">
+                <div class="accordion-body">
+                  <p>Yes, JGU offers a range of merit-cum-means scholarships, need-based financial aid, and special awards for diverse and international students. Scholarships cover tuition fees and are awarded based on academic performance, family income, and extracurricular achievements.</p>
+                </div>
+              </div>
+            </div>
 
-                    <div class="faq-item">
-                        <div class="faq-question">
-                            <span>What learning resources are available?</span>
-                            <svg class="faq-arrow" viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg>
-                        </div>
-                        <div class="faq-answer">
-                            <p>Learners gain access to:</p>
+            <div class="accordion-item">
+              <h2 class="accordion-header">
+                <button class="accordion-button collapsed" type="button" data-toggle="collapse" data-target="#faq5">
+                  Is the programme aligned with the GARP Financial Risk Manager (FRM) certification?
+                </button>
+              </h2>
+              <div id="faq5" class="collapse" data-parent="#faqLeft">
+                <div class="accordion-body">
+                  <p>Yes. The M.Sc. in Global Risk Management programme is aligned with the GARP Financial Risk Manager (FRM) curriculum. It covers all key domains (Market, Credit, Operational, and Regulatory Risks), providing a strong foundation for learners aspiring to pursue the FRM certification. This alignment enhances your professional credibility and prepares you for global risk management roles.</p>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <div class="faq-col">
+          <div class="accordion faq-accordion" id="faqRight">
+            <div class="accordion-item">
+              <h2 class="accordion-header">
+                <button class="accordion-button collapsed" type="button" data-toggle="collapse" data-target="#faq6">
+                  Are the classes conducted online or in person?
+                </button>
+              </h2>
+              <div id="faq6" class="collapse" data-parent="#faqRight">
+                <div class="accordion-body">
+                  <p>The programme is fully online, delivered in a quarterly format with live virtual classrooms, interactive sessions, and faculty mentorship.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="accordion-item">
+              <h2 class="accordion-header">
+                <button class="accordion-button collapsed" type="button" data-toggle="collapse" data-target="#faq7">
+                  What learning resources are available?
+                </button>
+              </h2>
+              <div id="faq7" class="collapse" data-parent="#faqRight">
+                <div class="accordion-body">
+                  <p>Learners gain access to:</p>
                             <ul style="margin-left:20px">
                                 <li>Virtual labs and digital library resources</li>
                                 <li>Recorded sessions and live lectures</li>
                                 <li>Online support and mentoring throughout the programme</li>
                             </ul>
-                        </div>
-                    </div>
+                </div>
+              </div>
+            </div>
 
-                    <div class="faq-item">
-                        <div class="faq-question">
-                            <span>Can I work while studying?</span>
-                            <svg class="faq-arrow" viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg>
-                        </div>
-                        <div class="faq-answer">
-                            <p>Yes. The flexible online format is specifically designed for working professionals, allowing you to balance career and education without interruption.</p>
-                        </div>
-                    </div>
+            <div class="accordion-item">
+              <h2 class="accordion-header">
+                <button class="accordion-button collapsed" type="button" data-toggle="collapse" data-target="#faq8">
+                  Can I work while studying?
+                </button>
+              </h2>
+              <div id="faq8" class="collapse" data-parent="#faqRight">
+                <div class="accordion-body">
+                  <p>Yes. The flexible online format is specifically designed for working professionals, allowing you to balance career and education without interruption.</p>
+                </div>
+              </div>
+            </div>
 
-                    <div class="faq-item">
-                        <div class="faq-question">
-                            <span>What career opportunities does this programme prepare me for?</span>
-                            <svg class="faq-arrow" viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg>
-                        </div>
-                        <div class="faq-answer">
-                            <p>Graduates can pursue roles such as:</p>
+            <div class="accordion-item">
+              <h2 class="accordion-header">
+                <button class="accordion-button collapsed" type="button" data-toggle="collapse" data-target="#faq9">
+                  What career opportunities does this programme prepare me for?
+                </button>
+              </h2>
+              <div id="faq9" class="collapse" data-parent="#faqRight">
+                <div class="accordion-body">
+                  <p>Graduates can pursue roles such as:</p>
                             <ul style="margin-left:20px">
                                 <li>Risk Analyst</li>
                                 <li>Enterprise Risk Manager</li>
@@ -1719,38 +1794,65 @@
                                 <li>Quantitative Analyst</li>
                             </ul>
                             <p>Career opportunities span across Banking, Insurance, Consulting, Fintech, and Regulatory sectors worldwide.</p>
-                        </div>
-                    </div>
                 </div>
+              </div>
             </div>
+
+          </div>
         </div>
-    </section>
+      </div>
+    </div>
+  </section>
     <!-- ============================================
          CONTACT FORM / ENQUIRE NOW SECTION
     ============================================= -->
-    <section id="contact" class="contact-section">
-        <h2 class="section-title gradient-text enquire-title">Enquire Now!</h2>
-
-        <div class="contact-card">
-            <div class="contact-form-wrapper">
-                <div class="npf_wgts" data-height="400px" data-w="3ce176d6b60096269be0bf1dbdcfa31e"></div>
-            </div>
-            <div class="contact-info">
-                <h2 class="contact-title">Let's connect and shape your path at JGU!</h2>
-                <p class="contact-subtitle">Reach out to know more about programmes, admissions, and opportunities</p>
-            </div>
+        <section id="contact" class="enquire-section section-global">
+  <div class="container enquire-container">
+    <h2 class="enquire-heading">Enquire Now!</h2>
+    <div class="enquire-card">
+      <div class="enquire-form-panel">
+        <div class="enquire-npf-scroll">
+          <div class="npf_wgts" data-height="400px" data-w="3ce176d6b60096269be0bf1dbdcfa31e"></div>
         </div>
-    </section>
+      </div>
+      <div class="enquire-info-panel">
+        <div class="info-section">
+          <h2>Let's connect and shape your path at JGU!</h2>
+          <p class="info-text">Reach out to know more about programmes, admissions, and opportunities</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
     <!-- ============================================
          FOOTER SECTION
     ============================================= -->
-    <footer class="footer">
-        <p class="copyright">© 2026 O.P. Jindal Global University. All Rights Reserved</p>
-    </footer>
+    <footer class="site-footer">
+  <p class="text-center font-weight-bold">
+    &copy; 2026 O.P. Jindal Global University. All Rights Reserved
+  </p>
+</footer>
 
-    <script src="script.js"></script>
-    <script type="text/javascript">var s=document.createElement("script"); s.type="text/javascript"; s.async=true; s.src="https://widgets.in8.nopaperforms.com/emwgts.js"; document.body.appendChild(s);</script>
-    <script src="https://in8cdn.npfs.co/js/widget/npfwpopup.js"></script>
-    <script>let npfW3ce176d6b60096269be0bf1dbdcfa31e = new NpfWidgetsInit({'widgetId':'3ce176d6b60096269be0bf1dbdcfa31e','baseurl':'widgets.in8.nopaperforms.com','formTitle':'Enquiry Form','titleColor':'#FF0033','backgroundColor':'#ddd','iframeHeight':'500px','buttonbgColor':'#4c79dc','buttonTextColor':'#FFF',});</script>
+<!-- JS: jQuery, Bootstrap 4, page interactions, NPF widgets -->
+<script src="https://cdn.jsdelivr.net/npm/jquery@3.6.0/dist/jquery.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/main.js?v=202610291200"></script>
+
+<script type="text/javascript">var s=document.createElement("script"); s.type="text/javascript"; s.async=true; s.src="https://widgets.in8.nopaperforms.com/emwgts.js"; document.body.appendChild(s);</script>
+
+<script src="https://in8cdn.npfs.co/js/widget/npfwpopup.js"></script>
+<script>let npfW3ce176d6b60096269be0bf1dbdcfa31e = new NpfWidgetsInit({'widgetId':'3ce176d6b60096269be0bf1dbdcfa31e','baseurl':'widgets.in8.nopaperforms.com','formTitle':'Enquiry Form','titleColor':'#FF0033','backgroundColor':'#ddd','iframeHeight':'500px','buttonbgColor':'#4c79dc','buttonTextColor':'#FFF'});</script>
+
+<!-- Mio AI chatbot -->
+<div class="mio_iframe_id" style="display:none;"></div>
+<script type="text/javascript">
+  var s = document.createElement("script");
+  s.type = "text/javascript";
+  s.async = true;
+  s.src = "https://1340.in1.teams.mymio.ai/api/teams/ff133526fa874bc8a6e1a6181740c62b";
+  document.body.appendChild(s);
+</script>
+
+
 </body>
 </html>
