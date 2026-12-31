@@ -141,53 +141,66 @@
     var dotsContainer = document.getElementById('recognitionDots');
     if (!grid || !dotsContainer) return;
 
-    var cards = Array.prototype.slice.call(grid.querySelectorAll('.rec-card'));
+    var cards = grid.querySelectorAll('.rec-card');
+    if (cards.length < 2) return;
     var scrollTimer = null;
+    var pageCount = 0;
+    var pageWidth = 0;
+
+    function maxScroll() {
+      return grid.scrollWidth - grid.clientWidth;
+    }
+
+    function currentPage() {
+      if (grid.scrollLeft >= maxScroll() - 2) return pageCount - 1;
+      return Math.min(Math.round(grid.scrollLeft / pageWidth), pageCount - 1);
+    }
 
     function updateDots(index) {
-      var dots = dotsContainer.querySelectorAll('.recognition-dot');
-      Array.prototype.forEach.call(dots, function (dot, i) {
-        var active = i === index;
-        dot.classList.toggle('active', active);
-        dot.setAttribute('aria-selected', active ? 'true' : 'false');
+      Array.prototype.forEach.call(dotsContainer.children, function (dot, i) {
+        dot.classList.toggle('active', i === index);
+        dot.setAttribute('aria-selected', i === index ? 'true' : 'false');
       });
     }
 
-    function scrollToCard(index) {
-      var card = cards[index];
-      if (!card) return;
-      grid.scrollTo({ left: card.offsetLeft, behavior: 'smooth' });
+    function goToPage(index) {
+      grid.scrollTo({ left: Math.min(index * pageWidth, maxScroll()), behavior: 'smooth' });
       updateDots(index);
     }
 
-    function getNearestIndex() {
-      var left = grid.scrollLeft;
-      var nearest = 0;
-      var minDist = Infinity;
-      cards.forEach(function (card, i) {
-        var dist = Math.abs(card.offsetLeft - left);
-        if (dist < minDist) {
-          minDist = dist;
-          nearest = i;
-        }
-      });
-      return nearest;
+    // Cards per page comes from the CSS card width (5 desktop / 3 tablet / 2 phone)
+    function layout() {
+      var step = cards[1].getBoundingClientRect().left - cards[0].getBoundingClientRect().left;
+      if (step <= 0) return;
+      var perPage = Math.max(1, Math.round(grid.clientWidth / step));
+      var pages = Math.ceil(cards.length / perPage);
+      pageWidth = step * perPage;
+      if (pages !== pageCount) {
+        pageCount = pages;
+        dotsContainer.innerHTML = '';
+        for (var i = 0; i < pages; i++) addDot(i);
+        dotsContainer.hidden = pages < 2;
+      }
+      updateDots(currentPage());
     }
 
-    dotsContainer.innerHTML = '';
-    cards.forEach(function (_, i) {
+    function addDot(i) {
       var dot = document.createElement('button');
       dot.type = 'button';
-      dot.className = 'recognition-dot' + (i === 0 ? ' active' : '');
-      dot.setAttribute('aria-label', 'Go to recognition ' + (i + 1));
-      dot.addEventListener('click', function () { scrollToCard(i); });
+      dot.className = 'recognition-dot';
+      dot.setAttribute('role', 'tab');
+      dot.setAttribute('aria-label', 'Go to recognitions page ' + (i + 1));
+      dot.addEventListener('click', function () { goToPage(i); });
       dotsContainer.appendChild(dot);
-    });
+    }
 
     grid.addEventListener('scroll', function () {
       clearTimeout(scrollTimer);
-      scrollTimer = setTimeout(function () { updateDots(getNearestIndex()); }, 60);
+      scrollTimer = setTimeout(function () { updateDots(currentPage()); }, 80);
     }, { passive: true });
+    window.addEventListener('resize', layout);
+    window.addEventListener('load', layout);
+    layout();
   }
 
   function initTuitionTabs() {
@@ -275,59 +288,30 @@
     });
   }
 
-  function setupMscCarousel(opts) {
-    var track = opts.track;
-    var cards = opts.cards;
-    var prevBtn = opts.prevBtn;
-    var nextBtn = opts.nextBtn;
-    var gap = opts.gap;
-    var desktopVisible = opts.desktopVisible;
-    if (!track || !cards.length) return;
-    var index = 0;
-    var wrapper = track.parentElement;
-
-    function visibleCount() {
-      if (!wrapper || !cards[0]) return 1;
-      var w = wrapper.clientWidth;
-      var cardW = cards[0].offsetWidth || 1;
-      var count = Math.max(1, Math.floor((w + gap) / (cardW + gap)));
-      if (window.innerWidth <= 768) return 1;
-      if (window.innerWidth <= 1200) return Math.min(2, count, desktopVisible);
-      return Math.min(count, desktopVisible);
-    }
-
-    function maxIndex() {
-      return Math.max(0, cards.length - visibleCount());
-    }
-
-    function update() {
-      index = Math.min(index, maxIndex());
-      var step = cards[0].offsetWidth + gap;
-      track.style.transform = 'translateX(-' + (index * step) + 'px)';
-    }
-
-    if (prevBtn) prevBtn.addEventListener('click', function () {
-      index = Math.max(0, index - 1);
-      update();
-    });
-    if (nextBtn) nextBtn.addEventListener('click', function () {
-      index = Math.min(maxIndex(), index + 1);
-      update();
-    });
-    window.addEventListener('resize', update);
-    update();
-  }
-
+  /* Arrows and swipe share the same native scroll; cards per view is set in CSS */
   function initMscCarousels() {
-    /* Shared features/faculty use Criminology shells (featuresSlider / facultyTrack). */
-    setupMscCarousel({
-      track: document.querySelector('.standout-cards'),
-      cards: document.querySelectorAll('.standout-card'),
-      prevBtn: document.querySelector('.carousel-prev'),
-      nextBtn: document.querySelector('.carousel-next'),
-      gap: 25,
-      desktopVisible: 3
-    });
+    var wrapper = document.querySelector('.standout-cards-wrapper');
+    var cards = document.querySelectorAll('.standout-card');
+    var prevBtn = document.querySelector('.carousel-prev');
+    var nextBtn = document.querySelector('.carousel-next');
+    if (!wrapper || cards.length < 2 || !prevBtn || !nextBtn) return;
+
+    function move(direction) {
+      var step = cards[1].offsetLeft - cards[0].offsetLeft;
+      var index = Math.round(wrapper.scrollLeft / step) + direction;
+      wrapper.scrollTo({ left: Math.max(0, index * step), behavior: 'smooth' });
+    }
+
+    function updateArrows() {
+      prevBtn.disabled = wrapper.scrollLeft <= 4;
+      nextBtn.disabled = wrapper.scrollLeft >= wrapper.scrollWidth - wrapper.clientWidth - 4;
+    }
+
+    prevBtn.addEventListener('click', function () { move(-1); });
+    nextBtn.addEventListener('click', function () { move(1); });
+    wrapper.addEventListener('scroll', updateArrows, { passive: true });
+    window.addEventListener('resize', updateArrows);
+    updateArrows();
   }
 
   document.addEventListener('DOMContentLoaded', function () {
